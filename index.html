@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>रक्षाबंधन की हार्दिक शुभकामनाएँ</title>
   
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Yatra+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,327 +12,229 @@
   <style>
     :root {
       --primary-maroon: #670d10;
-      --deep-crimson: #900c3f;
       --gold: #ffd700;
       --gold-gradient: linear-gradient(135deg, #ffe066 0%, #d4af37 50%, #aa7c11 100%);
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-bg: rgba(255, 255, 255, 0.96);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at center, #800020, #38000d);
+      background: radial-gradient(circle at center, #800020, #2a000a);
       font-family: 'Poppins', sans-serif;
       overflow-x: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 10px;
+      padding: 15px;
     }
 
-    /* Floating Confetti / Sparkles */
+    /* Floating Sparkles */
     .sparkle {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      background: var(--gold);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: floatUp 6s linear infinite;
-      opacity: 0.7;
+      position: fixed; width: 6px; height: 6px; background: var(--gold);
+      border-radius: 50%; pointer-events: none; animation: floatUp 5s linear infinite; opacity: 0.8;
     }
+    @keyframes floatUp { 0% { transform: translateY(100vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
 
-    @keyframes floatUp {
-      0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-    }
-
-    /* --- CURTAIN OVERLAY --- */
+    /* Curtain Screen */
     #curtain-container {
-      position: fixed;
-      inset: 0;
-      z-index: 1000;
-      display: flex;
-      pointer-events: auto;
+      position: fixed; inset: 0; z-index: 1000; display: flex; cursor: pointer;
     }
 
     .curtain {
-      width: 50%;
-      height: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        #700010,
-        #700010 30px,
-        #9b0018 50px,
-        #52000c 70px
-      );
-      box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
-      transition: transform 1.8s cubic-bezier(0.77, 0, 0.175, 1);
+      width: 50%; height: 100%;
+      background: repeating-linear-gradient(90deg, #700010, #700010 35px, #9b0018 55px, #4d000b 75px);
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.9);
+      transition: transform 2s cubic-bezier(0.77, 0, 0.175, 1);
     }
-
     .curtain.left { border-right: 3px solid #d4af37; }
     .curtain.right { border-left: 3px solid #d4af37; }
 
-    .curtain-opened .curtain.left {
-      transform: translateX(-100%);
-    }
+    .curtain-opened .curtain.left { transform: translateX(-100%); }
+    .curtain-opened .curtain.right { transform: translateX(100%); }
 
-    .curtain-opened .curtain.right {
-      transform: translateX(100%);
-    }
-
-    /* Center Welcome Seal */
     #curtain-center {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      text-align: center;
-      background: radial-gradient(circle, #2d0006 0%, #150003 100%);
-      border: 3px solid var(--gold);
-      border-radius: 20px;
-      padding: 30px 24px;
-      box-shadow: 0 0 35px rgba(255, 215, 0, 0.6);
-      width: 90%;
-      max-width: 420px;
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center; background: radial-gradient(circle, #2d0006 0%, #150003 100%);
+      border: 3px solid var(--gold); border-radius: 20px; padding: 28px 20px;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.7);
+      width: 90%; max-width: 420px;
       transition: opacity 0.6s ease, transform 0.6s ease;
-      cursor: pointer;
     }
+    .curtain-opened #curtain-center { opacity: 0; transform: translate(-50%, -50%) scale(0.7); pointer-events: none; }
 
-    .curtain-opened #curtain-center {
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.6);
-      pointer-events: none;
-    }
-
-    .welcome-title {
-      font-family: 'Rozha One', serif;
-      font-size: 1.8rem;
-      color: #ffd700;
-      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-      margin-bottom: 12px;
-      line-height: 1.4;
-    }
-
+    .welcome-title { font-family: 'Rozha One', serif; font-size: 1.8rem; color: #ffd700; line-height: 1.3; }
+    
     .tap-instruction {
-      font-size: 0.95rem;
-      color: #fff;
-      margin-top: 15px;
-      background: var(--gold-gradient);
-      color: #400008;
-      font-weight: 700;
-      padding: 10px 20px;
-      border-radius: 50px;
-      display: inline-block;
-      animation: pulse 1.5s infinite;
+      margin-top: 15px; background: var(--gold-gradient); color: #400008;
+      font-weight: 700; padding: 12px 24px; border-radius: 50px; display: inline-block;
+      animation: pulse 1.4s infinite; font-size: 0.95rem;
     }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    /* --- MAIN CONTENT CARD --- */
+    /* Main Card */
     .main-card {
-      background: var(--card-bg);
-      border-radius: 24px;
-      border: 2px solid var(--gold);
-      max-width: 480px;
-      width: 100%;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+      background: var(--card-bg); border-radius: 24px; border: 2px solid var(--gold);
+      max-width: 460px; width: 100%; padding: 24px 18px; text-align: center;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.7); position: relative; z-index: 10;
+    }
+
+    .festival-tag { font-family: 'Yatra One', cursive; font-size: 1.8rem; color: var(--primary-maroon); }
+    .quote-box { font-size: 0.95rem; color: #444; font-weight: 600; margin: 6px 0 16px 0; }
+
+    /* Image Carousel Frame */
+    .image-slider-frame {
       position: relative;
-      z-index: 10;
+      width: 100%;
+      height: 380px;
+      border: 3px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      background: #fff;
     }
 
-    .festival-tag {
-      font-family: 'Yatra One', cursive;
-      font-size: 1.9rem;
-      color: var(--primary-maroon);
-      margin-bottom: 8px;
-    }
-
-    .quote-box {
-      font-style: italic;
-      color: #555;
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    /* Cartoon Illustration Container */
-    .illustration-wrapper {
-      background: linear-gradient(180deg, #fff2cc 0%, #ffe6e6 100%);
-      border-radius: 16px;
-      padding: 16px;
-      border: 2px dashed #d4af37;
-      margin-bottom: 20px;
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
       display: flex;
       justify-content: center;
       align-items: center;
     }
 
-    /* WhatsApp Button */
-    .whatsapp-btn {
+    .slide.active { opacity: 1; }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    /* Slider Dots */
+    .slider-dots {
       display: flex;
-      align-items: center;
       justify-content: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #25d366, #128c7e);
-      color: white;
-      text-decoration: none;
-      font-size: 1.1rem;
-      font-weight: 600;
-      padding: 14px 20px;
-      border-radius: 50px;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .whatsapp-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Music Control Pill */
-    .music-pill {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
-      color: #666;
-      background: #eee;
-      padding: 6px 14px;
-      border-radius: 20px;
+      margin: 12px 0 18px 0;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ccc;
       cursor: pointer;
+      transition: background 0.3s;
+    }
+    .dot.active { background: var(--primary-maroon); width: 22px; border-radius: 10px; }
+
+    /* Action Buttons */
+    .whatsapp-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white; text-decoration: none; font-size: 1.05rem; font-weight: 600;
+      padding: 14px 18px; border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+    }
+
+    .music-btn {
+      margin-top: 12px;
+      background: #f1f1f1;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-block;
+      color: #555;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background Floating Elements -->
   <div id="sparkle-layer"></div>
 
   <!-- Curtain Overlay -->
-  <div id="curtain-container" onclick="openGreeting()">
+  <div id="curtain-container" onclick="unlockAudioAndOpen()">
     <div class="curtain left"></div>
     <div class="curtain right"></div>
     <div id="curtain-center">
       <h1 class="welcome-title">रक्षाबंधन की हार्दिक शुभकामनाएँ</h1>
-      <p style="color: #f1f1f1; font-size: 0.9rem;">✨ आपके और आपके परिवार के लिए ✨</p>
-      <div class="tap-instruction">👉 पर्दा हटाने के लिए यहाँ क्लिक करें 👈</div>
+      <p style="color: #f6e58d; font-size: 0.95rem; margin-top: 5px;">🌸 एक प्यारा सा सरप्राइज 🌸</p>
+      <div class="tap-instruction">👉 देखने के लिए टच करें 👈</div>
     </div>
   </div>
 
-  <!-- Audio Element (Direct URL / Stream) -->
+  <!-- Audio Element -->
   <audio id="themeSong" loop preload="auto">
-    <!-- Replace the src with your audio file path or direct MP3 URL -->
-    <source src="https://actions.google.com/sounds/v1/ambiences/carnival_carousel.ogg" type="audio/ogg">
+    <source src="song.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Main Raksha Bandhan Card -->
+  <!-- Main Card Content -->
   <div class="main-card">
     <div class="festival-tag">हैप्पी रक्षाबंधन</div>
     <div class="quote-box">"फूलों का तारों का सबका कहना है, एक हज़ारों में मेरी बहना है!"</div>
 
-    <!-- Bhai-Behan Cartoon SVG Illustration -->
-    <div class="illustration-wrapper">
-      <svg width="220" height="180" viewBox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
-        <!-- Background Aura -->
-        <circle cx="120" cy="100" r="90" fill="#fff9db" />
-        
-        <!-- Sister (Left) -->
-        <g id="sister">
-          <!-- Hair Back -->
-          <circle cx="70" cy="78" r="30" fill="#2d1305"/>
-          <!-- Body / Dupatta -->
-          <path d="M 45 160 Q 70 115 95 160 Z" fill="#ff4081"/>
-          <circle cx="70" cy="80" r="22" fill="#ffd1b3"/>
-          <!-- Hair Front -->
-          <path d="M 48 75 Q 70 52 92 75 Q 70 65 48 75" fill="#1c0b03"/>
-          <circle cx="63" cy="80" r="2.5" fill="#333"/>
-          <circle cx="77" cy="80" r="2.5" fill="#333"/>
-          <!-- Bindi & Smile -->
-          <circle cx="70" cy="74" r="1.5" fill="#d90429"/>
-          <path d="M 66 87 Q 70 91 74 87" stroke="#b04a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </g>
+    <!-- Custom Large Image Carousel -->
+    <div class="image-slider-frame" onclick="nextSlide()">
+      <div class="slide active">
+        <img src="rakhi1.jpg" alt="Raksha Bandhan Cartoon 1">
+      </div>
+      <div class="slide">
+        <img src="rakhi2.jpg" alt="Raksha Bandhan Cartoon 2">
+      </div>
+      <div class="slide">
+        <img src="rakhi3.jpg" alt="Raksha Bandhan Cartoon 3">
+      </div>
+    </div>
 
-        <!-- Brother (Right) -->
-        <g id="brother">
-          <!-- Hair -->
-          <circle cx="170" cy="75" r="24" fill="#1c0b03"/>
-          <!-- Kurta -->
-          <path d="M 145 160 Q 170 115 195 160 Z" fill="#ff9933"/>
-          <circle cx="170" cy="80" r="22" fill="#ffd1b3"/>
-          <path d="M 150 72 Q 170 58 190 70" fill="#1c0b03"/>
-          <!-- Tilak -->
-          <line x1="170" y1="69" x2="170" y2="76" stroke="#d90429" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="170" cy="77" r="1" fill="#ffe066"/>
-          <!-- Eyes & Smile -->
-          <circle cx="163" cy="81" r="2.5" fill="#333"/>
-          <circle cx="177" cy="81" r="2.5" fill="#333"/>
-          <path d="M 166 88 Q 170 92 174 88" stroke="#b04a4a" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- Rakhi Thali in between -->
-        <ellipse cx="120" cy="140" rx="24" ry="8" fill="#d4af37" stroke="#aa7c11" stroke-width="1.5"/>
-        <circle cx="120" cy="138" r="4" fill="#e63946"/>
-        <circle cx="114" cy="139" r="2" fill="#ffe066"/>
-        <circle cx="126" cy="139" r="2" fill="#2a9d8f"/>
-        
-        <!-- Sacred Rakhi Graphic on Top -->
-        <g transform="translate(120, 45) scale(0.8)">
-          <line x1="-30" y1="0" x2="30" y2="0" stroke="#d90429" stroke-width="3" stroke-dasharray="3,2"/>
-          <circle cx="0" cy="0" r="12" fill="#ffb703" stroke="#d90429" stroke-width="2"/>
-          <circle cx="0" cy="0" r="6" fill="#d90429"/>
-          <circle cx="0" cy="0" r="2" fill="#ffffff"/>
-        </g>
-      </svg>
+    <!-- Slider Indicator Dots -->
+    <div class="slider-dots">
+      <span class="dot active" onclick="setSlide(0)"></span>
+      <span class="dot" onclick="setSlide(1)"></span>
+      <span class="dot" onclick="setSlide(2)"></span>
     </div>
 
     <!-- WhatsApp Share CTA -->
-    <a href="#" id="shareLink" class="whatsapp-btn" onclick="shareOnWhatsApp(event)">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
-        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.123-.521-1.748-.727-2.883-2.51-2.97-2.627-.087-.117-.714-.951-.714-1.815 0-.865.452-1.291.613-1.468.161-.177.352-.222.469-.222.118 0 .235.002.338.007.108.006.252-.041.393.298.144.347.49 1.2.534 1.288.043.088.072.191.014.306-.058.117-.088.191-.176.294-.088.103-.186.23-.266.309-.088.088-.18.184-.078.36.102.176.454.75 1.018 1.253.725.646 1.336.846 1.527.941.191.096.303.08.416-.051.113-.13.486-.566.616-.761.13-.195.26-.163.435-.098.175.065 1.111.524 1.302.62.191.096.318.144.364.225.047.081.047.469-.097.874z"/>
-      </svg>
+    <a href="#" class="whatsapp-btn" onclick="shareOnWhatsApp(event)">
       अपनी बहन को शेयर करें
     </a>
 
-    <!-- Music Toggle Button -->
+    <!-- Manual Music Control Toggle -->
     <div>
-      <span class="music-pill" onclick="toggleAudio()">
-        🎵 <span id="musicStatus">म्यूजिक चालू / बंद करें</span>
+      <span class="music-btn" onclick="toggleAudio()">
+        🎵 <span id="musicStatus">म्यूजिक चालू है</span>
       </span>
     </div>
   </div>
 
   <script>
-    // Curtain Opening and Music Autoplay
-    function openGreeting() {
+    const audio = document.getElementById('themeSong');
+
+    // 1. Direct Unlock & Open Mechanism
+    function unlockAudioAndOpen() {
       const curtain = document.getElementById('curtain-container');
       curtain.classList.add('curtain-opened');
 
-      // Play audio on first user touch/click (bypasses browser autoplay policy)
-      const audio = document.getElementById('themeSong');
-      audio.play().catch(() => {
-        console.log("Audio playback requires manual user permission in some browsers.");
-      });
+      // Direct synchronous audio play on user gesture
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          document.getElementById('musicStatus').innerText = 'म्यूजिक चालू है';
+        }).catch(() => {
+          document.getElementById('musicStatus').innerText = 'म्यूजिक चलाएं 🎵';
+        });
+      }
 
-      // Remove overlay completely after animation finishes
       setTimeout(() => {
         curtain.style.display = 'none';
-      }, 1900);
+      }, 2100);
     }
 
-    // Toggle Music Handler
     function toggleAudio() {
-      const audio = document.getElementById('themeSong');
       if (audio.paused) {
         audio.play();
         document.getElementById('musicStatus').innerText = 'म्यूजिक चालू है';
@@ -343,30 +244,50 @@
       }
     }
 
-    // WhatsApp Redirect Handler
+    // 2. Carousel Image Slider Logic
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      let next = (currentSlide + 1) % slides.length;
+      showSlide(next);
+    }
+
+    function setSlide(index) {
+      showSlide(index);
+    }
+
+    // Auto rotate images every 3.5 seconds
+    setInterval(nextSlide, 3500);
+
+    // 3. WhatsApp Share Logic
     function shareOnWhatsApp(e) {
       e.preventDefault();
       const text = encodeURIComponent(
         "🌸 *रक्षाबंधन की हार्दिक शुभकामनाएँ!* 🌸\n\n" +
         "\"फूलों का तारों का सबका कहना है, एक हज़ारों में मेरी बहना है!\"\n\n" +
-        "मेरी प्यारी बहना के लिए यह ख़ास संदेश देखें: " + window.location.href
+        "ये ख़ास संदेश तुम्हारे लिए: " + window.location.href
       );
       window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
     }
 
-    // Generate floating sparkles
+    // 4. Background Sparkles
     const sparkleLayer = document.getElementById('sparkle-layer');
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 18; i++) {
       const dot = document.createElement('div');
       dot.className = 'sparkle';
       dot.style.left = Math.random() * 100 + 'vw';
-      dot.style.animationDelay = Math.random() * 5 + 's';
-      dot.style.animationDuration = 4 + Math.random() * 4 + 's';
+      dot.style.animationDelay = Math.random() * 4 + 's';
+      dot.style.animationDuration = 4 + Math.random() * 3 + 's';
       sparkleLayer.appendChild(dot);
     }
   </script>
 </body>
 </html>
-
-<source src="https://actions.google.com/sounds/v1/ambiences/carnival_carousel.ogg" type="audio/ogg">
-<source src="song.mp3" type="audio/mpeg">
